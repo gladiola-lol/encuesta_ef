@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyFood — Onboarding de Socio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --navy: #0D1B2A;
+    --gold: #D4A017;
+    --gold-light: #F0C040;
+    --green: #1D9E75;
+    --surface: #111827;
+    --surface2: #1F2937;
+    --surface3: #374151;
+    --border: #2D3748;
+    --text: #F9FAFB;
+    --text2: #9CA3AF;
+    --text3: #6B7280;
+    --error: #EF4444;
+    --success: #10B981;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(212,160,23,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(29,158,117,0.04) 0%, transparent 50%);
+  }
+
+  /* HEADER */
+  .header {
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(212,160,23,0.2);
+    background: rgba(13,27,42,0.8);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo-area { display: flex; align-items: center; gap: 14px; }
+  .logo-badge {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800; color: var(--navy);
+  }
+  .logo-text { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--gold); }
+  .logo-sub { font-size: 0.72rem; color: var(--text3); margin-top: 2px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .progress-area { display: flex; align-items: center; gap: 10px; }
+  .progress-step {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--surface2); border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 600; color: var(--text3);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .progress-step.active { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+  .progress-step.done { background: var(--green); border-color: var(--green); color: #fff; }
+  .progress-line { width: 24px; height: 1.5px; background: var(--border); }
+  .progress-line.done { background: var(--green); }
+
+  /* MAIN */
+  .main { max-width: 780px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .section-header {
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-size: 0.72rem; color: var(--gold); font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem; color: var(--text);
+    margin-bottom: 6px;
+  }
+  .section-desc { font-size: 0.875rem; color: var(--text2); line-height: 1.6; }
+
+  /* STEPS */
+  .step { display: none; animation: fadeUp 0.35s ease; }
+  .step.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* FORM ELEMENTS */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-grid.single { grid-template-columns: 1fr; }
+  @media(max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .field label {
+    font-size: 0.78rem; font-weight: 600; color: var(--text2);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .field label span { color: var(--gold); margin-left: 2px; }
+
+  input[type=text], input[type=tel], input[type=url], input[type=number],
+  input[type=email], input[type=time], select, textarea {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 11px 14px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,160,23,0.12);
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--text3); }
+  textarea { resize: vertical; min-height: 80px; }
+  select { cursor: pointer; }
+
+  /* CHECKBOXES */
+  .check-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .check-item {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 14px; cursor: pointer;
+    font-size: 0.85rem; transition: all 0.2s; user-select: none;
+  }
+  .check-item:hover { border-color: var(--gold); }
+  .check-item input[type=checkbox] { display: none; }
+  .check-item.checked { background: rgba(212,160,23,0.1); border-color: var(--gold); color: var(--gold-light); }
+  .check-dot {
+    width: 16px; height: 16px; border-radius: 4px;
+    border: 1.5px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; transition: all 0.2s;
+  }
+  .check-item.checked .check-dot { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+  /* RADIO GROUP */
+  .radio-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .radio-item {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 14px; cursor: pointer;
+    font-size: 0.85rem; transition: all 0.2s; user-select: none;
+  }
+  .radio-item input[type=radio] { display: none; }
+  .radio-item.selected { background: rgba(29,158,117,0.12); border-color: var(--green); color: #6EE7B7; }
+  .radio-dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 1.5px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .radio-item.selected .radio-dot { background: var(--green); border-color: var(--green); }
+  .radio-item.selected .radio-dot::after { content: ''; width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+
+  /* COLOR PICKER */
+  .color-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .color-slot {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .color-slot label { font-size: 0.7rem; color: var(--text3); text-align: center; }
+  input[type=color] {
+    width: 48px; height: 48px; padding: 3px;
+    border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface2); cursor: pointer;
+  }
+
+  /* CONDITIONAL BLOCKS */
+  .conditional { display: none; margin-top: 12px; padding: 16px; background: rgba(255,255,255,0.03); border-radius: 10px; border: 1px solid var(--border); }
+  .conditional.visible { display: block; animation: fadeUp 0.2s ease; }
+
+  /* DELIVERY TYPE TABS */
+  .delivery-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .dtab {
+    padding: 8px 18px; border-radius: 8px; cursor: pointer;
+    font-size: 0.82rem; font-weight: 500;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text2); transition: all 0.2s;
+  }
+  .dtab.active { background: rgba(212,160,23,0.15); border-color: var(--gold); color: var(--gold); }
+
+  /* NAV BUTTONS */
+  .nav-btns {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border);
+  }
+  .btn {
+    padding: 12px 28px; border-radius: 10px; border: none;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 600; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-prev { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+  .btn-prev:hover { color: var(--text); border-color: var(--text3); }
+  .btn-next { background: var(--gold); color: var(--navy); }
+  .btn-next:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-submit { background: var(--green); color: #fff; }
+  .btn-submit:hover { background: #16A34A; transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none; text-align: center; padding: 60px 20px;
+  }
+  .success-screen.visible { display: block; animation: fadeUp 0.5s ease; }
+  .success-icon {
+    width: 80px; height: 80px; background: var(--green);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem; margin: 0 auto 24px;
+    animation: popIn 0.5s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes popIn { 0% { transform: scale(0); } 70% { transform: scale(1.1); } 100% { transform: scale(1); } }
+  .success-title { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--gold); margin-bottom: 12px; }
+  .success-sub { color: var(--text2); font-size: 0.95rem; line-height: 1.6; }
+
+  /* CARD */
+  .info-card {
+    background: rgba(212,160,23,0.06); border: 1px solid rgba(212,160,23,0.2);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 20px;
+    font-size: 0.82rem; color: var(--gold-light); line-height: 1.6;
+  }
+
+  .helper { font-size: 0.75rem; color: var(--text3); margin-top: 4px; }
+
+  /* ZONA TABLE */
+  .zona-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 8px;
+    align-items: end; margin-bottom: 8px;
+  }
+  .btn-add-zona {
+    padding: 8px 16px; background: transparent; border: 1px dashed var(--border);
+    color: var(--text3); border-radius: 8px; cursor: pointer; font-size: 0.82rem;
+    width: 100%; margin-top: 8px; transition: all 0.2s;
+  }
+  .btn-add-zona:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-del {
+    width: 34px; height: 34px; border-radius: 8px; background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.3); color: #F87171; cursor: pointer;
+    font-size: 1rem; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; padding: 0;
+  }
+  .btn-del:hover { background: rgba(239,68,68,0.2); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo-area">
+    <div class="logo-badge">E</div>
+    <div>
+      <div class="logo-text">EasyFood</div>
+      <div class="logo-sub">Onboarding de Socio · IA-TechSolutions</div>
+    </div>
+  </div>
+  <div class="progress-area" id="progressBar">
+    <div class="progress-step active" onclick="goTo(0)">1</div>
+    <div class="progress-line" id="l1"></div>
+    <div class="progress-step" onclick="goTo(1)">2</div>
+    <div class="progress-line" id="l2"></div>
+    <div class="progress-step" onclick="goTo(2)">3</div>
+    <div class="progress-line" id="l3"></div>
+    <div class="progress-step" onclick="goTo(3)">4</div>
+    <div class="progress-line" id="l4"></div>
+    <div class="progress-step" onclick="goTo(4)">5</div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- STEP 1: DATOS DEL NEGOCIO -->
+  <div class="step active" id="step-0">
+    <div class="section-header">
+      <div class="section-num">Sección 1 de 5</div>
+      <div class="section-title">Datos del Negocio</div>
+      <div class="section-desc">Información básica del restaurante para configurar el perfil público del catálogo.</div>
+    </div>
+
+    <div class="field">
+      <label>Nombre del negocio <span>*</span></label>
+      <input type="text" id="f_nombre" placeholder="Ej: Taquería El Sol">
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Teléfono <span>*</span></label>
+        <input type="tel" id="f_telefono" placeholder="Ej: 8661234567">
+        <div class="helper">Con código de país. Ej: 528661234567</div>
+      </div>
+      <div class="field">
+        <label>Correo electrónico</label>
+        <input type="email" id="f_correo" placeholder="correo@negocio.com">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Dirección completa <span>*</span></label>
+      <input type="text" id="f_direccion" placeholder="Calle, número, colonia, ciudad">
+    </div>
+
+    <div class="field">
+      <label>Ciudad <span>*</span></label>
+      <div class="radio-group" id="rg_ciudad">
+        <label class="radio-item" onclick="selectRadio('rg_ciudad', this)"><input type="radio" name="ciudad" value="Monclova"><div class="radio-dot"></div>Monclova</label>
+        <label class="radio-item" onclick="selectRadio('rg_ciudad', this)"><input type="radio" name="ciudad" value="Saltillo"><div class="radio-dot"></div>Saltillo</label>
+        <label class="radio-item" onclick="selectRadio('rg_ciudad', this)"><input type="radio" name="ciudad" value="Monterrey"><div class="radio-dot"></div>Monterrey</label>
+        <label class="radio-item" onclick="selectRadio('rg_ciudad', this)"><input type="radio" name="ciudad" value="Houston"><div class="radio-dot"></div>Houston</label>
+        <label class="radio-item" onclick="selectRadio('rg_ciudad', this)"><input type="radio" name="ciudad" value="Otra"><div class="radio-dot"></div>Otra</label>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:28px;">
+      <div class="section-title" style="font-size:1.2rem;">Redes Sociales</div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Facebook</label>
+        <input type="url" id="f_fb" placeholder="https://facebook.com/...">
+      </div>
+      <div class="field">
+        <label>Instagram</label>
+        <input type="url" id="f_ig" placeholder="https://instagram.com/...">
+      </div>
+      <div class="field">
+        <label>TikTok</label>
+        <input type="url" id="f_tk" placeholder="https://tiktok.com/@...">
+      </div>
+      <div class="field">
+        <label>WhatsApp (notificaciones)</label>
+        <input type="tel" id="f_wa" placeholder="528661234567">
+        <div class="helper">Número que recibirá avisos de pedidos nuevos</div>
+      </div>
+    </div>
+
+    <div class="nav-btns">
+      <span></span>
+      <button class="btn btn-next" onclick="nextStep()">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: APARIENCIA -->
+  <div class="step" id="step-1">
+    <div class="section-header">
+      <div class="section-num">Sección 2 de 5</div>
+      <div class="section-title">Apariencia del Catálogo</div>
+      <div class="section-desc">Colores y estilo visual del menú digital del socio.</div>
+    </div>
+
+    <div class="field">
+      <label>Paleta de colores</label>
+      <div class="helper" style="margin-bottom:12px;">Selecciona los colores principales de la marca del negocio.</div>
+      <div class="color-row">
+        <div class="color-slot">
+          <input type="color" id="f_color1" value="#FF6B35">
+          <label>Primario</label>
+        </div>
+        <div class="color-slot">
+          <input type="color" id="f_color2" value="#004E89">
+          <label>Secundario</label>
+        </div>
+        <div class="color-slot">
+          <input type="color" id="f_color3" value="#F7C948">
+          <label>Acento</label>
+        </div>
+        <div class="color-slot">
+          <input type="color" id="f_color4" value="#FAFAFA">
+          <label>Fondo</label>
+        </div>
+        <div class="color-slot">
+          <input type="color" id="f_color5" value="#1A1A2E">
+          <label>Texto</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:20px;">
+      <label>Plantilla visual</label>
+      <div class="radio-group" id="rg_template">
+        <label class="radio-item" onclick="selectRadio('rg_template', this)"><input type="radio" name="template" value="fresco"><div class="radio-dot"></div>☀️ Fresco (claro, moderno)</label>
+        <label class="radio-item" onclick="selectRadio('rg_template', this)"><input type="radio" name="template" value="elegante"><div class="radio-dot"></div>🌙 Elegante (oscuro, premium)</label>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:20px;">
+      <label>URL del Logo (link de imagen)</label>
+      <input type="url" id="f_logo" placeholder="https://... o dejar vacío si se enviará después">
+      <div class="helper">Puede ser un link de Google Drive, Dropbox o cualquier imagen en línea.</div>
+    </div>
+
+    <div class="field">
+      <label>Tipo de negocio</label>
+      <div class="radio-group" id="rg_tipo">
+        <label class="radio-item" onclick="selectRadio('rg_tipo', this)"><input type="radio" name="tipo" value="food"><div class="radio-dot"></div>🍔 Restaurante / Comida</label>
+        <label class="radio-item" onclick="selectRadio('rg_tipo', this)"><input type="radio" name="tipo" value="products"><div class="radio-dot"></div>🛍️ Productos / Tienda</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Subdominio deseado</label>
+      <input type="text" id="f_subdominio" placeholder="elnegocio">
+      <div class="helper">Tu catálogo quedaría en: elnegocio.ia-techsolutions.com</div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-prev" onclick="prevStep()">← Anterior</button>
+      <button class="btn btn-next" onclick="nextStep()">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: PAGOS Y OPERACIÓN -->
+  <div class="step" id="step-2">
+    <div class="section-header">
+      <div class="section-num">Sección 3 de 5</div>
+      <div class="section-title">Métodos de Pago y Operación</div>
+      <div class="section-desc">Cómo acepta pagos el negocio y restricciones operativas.</div>
+    </div>
+
+    <div class="field">
+      <label>Métodos de pago aceptados <span>*</span></label>
+      <div class="check-group" id="cg_pagos">
+        <label class="check-item" onclick="toggleCheck(this, event)"><input type="checkbox" value="transfer"><div class="check-dot"></div>🏦 Transferencia</label>
+        <label class="check-item" onclick="toggleCheck(this, event)"><input type="checkbox" value="card"><div class="check-dot"></div>💳 Tarjeta (MercadoPago)</label>
+        <label class="check-item" onclick="toggleCheck(this, event)"><input type="checkbox" value="cash"><div class="check-dot"></div>💵 Efectivo</label>
+      </div>
+    </div>
+
+    <!-- Transferencia -->
+    <div id="cond_transfer" class="conditional">
+      <div class="form-grid">
+        <div class="field">
+          <label>Banco</label>
+          <input type="text" id="f_banco" placeholder="Ej: BBVA, Santander">
+        </div>
+        <div class="field">
+          <label>Nombre del titular</label>
+          <input type="text" id="f_titular" placeholder="Nombre completo">
+        </div>
+      </div>
+      <div class="field">
+        <label>CLABE interbancaria</label>
+        <input type="text" id="f_clabe" placeholder="18 dígitos" maxlength="18">
+      </div>
+    </div>
+
+    <!-- MercadoPago -->
+    <div id="cond_card" class="conditional">
+      <div class="field">
+        <label>Link de MercadoPago</label>
+        <input type="url" id="f_mp_link" placeholder="https://link.mercadopago.com.mx/...">
+      </div>
+      <div class="field">
+        <label>Comisión extra por pago con tarjeta (%)</label>
+        <input type="number" id="f_comision" placeholder="0" min="0" max="20" step="0.5">
+        <div class="helper">Dejar en 0 si no se aplica comisión adicional al cliente.</div>
+      </div>
+    </div>
+
+    <!-- Efectivo -->
+    <div id="cond_cash" class="conditional">
+      <div class="field">
+        <label>Monto máximo para pago en efectivo (MXN)</label>
+        <input type="number" id="f_cash_max" placeholder="Ej: 500" min="0">
+        <div class="helper">Pedidos mayores a este monto requerirán otro método de pago. 0 = sin límite.</div>
+      </div>
+    </div>
+
+    <div class="form-grid" style="margin-top:20px;">
+      <div class="field">
+        <label>Pedido mínimo (MXN) <span>*</span></label>
+        <input type="number" id="f_pedido_min" placeholder="Ej: 80" min="0">
+      </div>
+      <div class="field">
+        <label>Tiempo estimado de preparación</label>
+        <input type="text" id="f_tiempo" placeholder="Ej: 20-30 min">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Envío gratis si subtotal supera (MXN)</label>
+      <input type="number" id="f_envio_gratis" placeholder="Ej: 300 — dejar en 0 si no aplica" min="0">
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-prev" onclick="prevStep()">← Anterior</button>
+      <button class="btn btn-next" onclick="nextStep()">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: ENTREGA -->
+  <div class="step" id="step-3">
+    <div class="section-header">
+      <div class="section-num">Sección 4 de 5</div>
+      <div class="section-title">Configuración de Entrega</div>
+      <div class="section-desc">Distancia máxima y tarifas de envío.</div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Distancia máxima de entrega (km)</label>
+        <input type="number" id="f_dist_max" placeholder="Ej: 10" min="1">
+      </div>
+      <div class="field">
+        <label>¿Tiene repartidor propio?</label>
+        <div class="radio-group" id="rg_repartidor" style="margin-top:4px;">
+          <label class="radio-item" onclick="selectRadio('rg_repartidor', this)"><input type="radio" name="repartidor" value="Si"><div class="radio-dot"></div>Sí</label>
+          <label class="radio-item" onclick="selectRadio('rg_repartidor', this)"><input type="radio" name="repartidor" value="No"><div class="radio-dot"></div>No</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Tipo de tarifa de entrega <span>*</span></label>
+      <div class="delivery-tabs">
+        <div class="dtab active" onclick="selectDelivery('fija', this)">📦 Tarifa Fija</div>
+        <div class="dtab" onclick="selectDelivery('zonas', this)">🗺 Por Zonas</div>
+        <div class="dtab" onclick="selectDelivery('km', this)">📍 Por Kilómetro</div>
+      </div>
+
+      <!-- Tarifa fija -->
+      <div id="del_fija" class="conditional visible">
+        <div class="field">
+          <label>Costo de envío fijo (MXN)</label>
+          <input type="number" id="f_tarifa_fija" placeholder="Ej: 35" min="0">
+        </div>
+      </div>
+
+      <!-- Por zonas -->
+      <div id="del_zonas" class="conditional">
+        <div class="info-card">Define rangos de distancia y su costo. Ej: 0-3 km → $30, 3-6 km → $50</div>
+        <div id="zonas_container">
+          <div class="zona-row">
+            <div class="field" style="margin-bottom:0"><label>Desde (km)</label><input type="number" class="zona_desde" placeholder="0" min="0"></div>
+            <div class="field" style="margin-bottom:0"><label>Hasta (km)</label><input type="number" class="zona_hasta" placeholder="3" min="0"></div>
+            <div class="field" style="margin-bottom:0"><label>Costo (MXN)</label><input type="number" class="zona_costo" placeholder="30" min="0"></div>
+            <button class="btn-del" onclick="delZona(this)">×</button>
+          </div>
+        </div>
+        <button class="btn-add-zona" onclick="addZona()">+ Agregar zona</button>
+      </div>
+
+      <!-- Por kilómetro -->
+      <div id="del_km" class="conditional">
+        <div class="form-grid">
+          <div class="field">
+            <label>Tarifa base (MXN)</label>
+            <input type="number" id="f_km_base" placeholder="Ej: 25" min="0">
+            <div class="helper">Costo por los primeros km</div>
+          </div>
+          <div class="field">
+            <label>Costo extra por km adicional (MXN)</label>
+            <input type="number" id="f_km_extra" placeholder="Ej: 5" min="0">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-prev" onclick="prevStep()">← Anterior</button>
+      <button class="btn btn-next" onclick="nextStep()">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- STEP 5: HORARIOS -->
+  <div class="step" id="step-4">
+    <div class="section-header">
+      <div class="section-num">Sección 5 de 5</div>
+      <div class="section-title">Horarios y Mensaje de Cierre</div>
+      <div class="section-desc">Días y horas en que el sistema acepta pedidos.</div>
+    </div>
+
+    <div class="field">
+      <label>Días de atención <span>*</span></label>
+      <div class="check-group" id="cg_dias">
+        <label class="check-item" onclick="toggleCheck(this, event)"><input type="checkbox" value="Lunes"><div class="check-dot"></div>Lun</label>
+        <label class="check-item" onclick="toggleCheck(this, event)"><input type="checkbox" value="Martes"><div class="check-dot"></div>Mar</label>
+        <label class="check-item" onclick="toggleCheck(this, event)"><input type="checkbox" value="Miércoles"><div class="check-dot"></div>Mié</label>
+        <label class="check-item" onclick="toggleCheck(this, event)"><input type="checkbox" value="Jueves"><div class="check-dot"></div>Jue</label>
+        <label class="check-item" onclick="toggleCheck(this, event)"><input type="checkbox" value="Viernes"><div class="check-dot"></div>Vie</label>
+        <label class="check-item" onclick="toggleCheck(this, event)"><input type="checkbox" value="Sábado"><div class="check-dot"></div>Sáb</label>
+        <label class="check-item" onclick="toggleCheck(this, event)"><input type="checkbox" value="Domingo"><div class="check-dot"></div>Dom</label>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Hora de apertura <span>*</span></label>
+        <input type="time" id="f_apertura" value="10:00">
+      </div>
+      <div class="field">
+        <label>Hora de cierre <span>*</span></label>
+        <input type="time" id="f_cierre" value="22:00">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Mensaje cuando el negocio está cerrado</label>
+      <textarea id="f_msg_cerrado" placeholder="Ej: ¡Hola! Por el momento estamos cerrados. Nuestro horario es de 10am a 10pm. ¡Te esperamos pronto!"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Notas adicionales para la configuración</label>
+      <textarea id="f_notas" placeholder="Cualquier detalle extra: productos especiales, restricciones, preferencias de diseño, etc."></textarea>
+    </div>
+
+    <div class="info-card" style="margin-top:8px;">
+      📋 Al enviar este formulario, la información se guardará automáticamente en la hoja de Google Sheets de IA-TechSolutions para iniciar la configuración del catálogo.
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-prev" onclick="prevStep()">← Anterior</button>
+      <button class="btn btn-submit" id="btnSubmit" onclick="submitForm()">✓ Guardar Configuración</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✓</div>
+    <div class="success-title">¡Socio registrado!</div>
+    <div class="success-sub">
+      La configuración de <strong id="successNombre"></strong> fue guardada exitosamente.<br>
+      En los próximos días IA-TechSolutions iniciará la configuración del catálogo.<br><br>
+      <span style="color: var(--gold);">Bienvenido al ecosistema EasyFood 🚀</span>
+    </div>
+    <button class="btn btn-next" style="margin-top:28px;" onclick="resetForm()">+ Registrar otro socio</button>
+  </div>
+
+</main>
+
+<script>
+// ─── STATE ───
+let currentStep = 0;
+const totalSteps = 5;
+let deliveryType = 'fija';
+
+// ─── NAVIGATION ───
+function nextStep() {
+  if (currentStep < totalSteps - 1) {
+    currentStep++;
+    renderStep();
+  }
+}
+function prevStep() {
+  if (currentStep > 0) { currentStep--; renderStep(); }
+}
+function goTo(n) {
+  currentStep = n;
+  renderStep();
+}
+function renderStep() {
+  document.querySelectorAll('.step').forEach((s, i) => {
+    s.classList.toggle('active', i === currentStep);
+  });
+  document.querySelectorAll('.progress-step').forEach((s, i) => {
+    s.classList.remove('active', 'done');
+    if (i === currentStep) s.classList.add('active');
+    else if (i < currentStep) s.classList.add('done');
+  });
+  document.querySelectorAll('.progress-line').forEach((l, i) => {
+    l.classList.toggle('done', i < currentStep);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── CHECKBOXES ───
+function toggleCheck(el, ev) {
+  ev = ev || window.event;
+  const input = el.querySelector('input');
+  // Cuando el <label> envuelve al <input>, el browser dispara onclick dos veces:
+  // (1) por el click del usuario, (2) por el click sintético en el input que burbujea.
+  // Prevenimos default para anular el "label activation" nativo y manejamos el toggle a mano.
+  if (ev) {
+    if (ev.target === input) return; // segundo trigger (click sintético) → ignorar
+    ev.preventDefault();
+  }
+  input.checked = !input.checked;
+  const isChecked = input.checked;
+  el.classList.toggle('checked', isChecked);
+  el.querySelector('.check-dot').textContent = isChecked ? '✓' : '';
+  // Conditionals for payments
+  const val = input.value;
+  if (['transfer', 'card', 'cash'].includes(val)) {
+    const cond = document.getElementById('cond_' + val);
+    if (cond) cond.classList.toggle('visible', isChecked);
+  }
+}
+
+// ─── RADIO BUTTONS ───
+function selectRadio(groupId, el) {
+  document.querySelectorAll('#' + groupId + ' .radio-item').forEach(r => r.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ─── DELIVERY TABS ───
+function selectDelivery(type, el) {
+  deliveryType = type;
+  document.querySelectorAll('.dtab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  ['del_fija','del_zonas','del_km'].forEach(id => {
+    document.getElementById(id).classList.remove('visible');
+  });
+  document.getElementById('del_' + type).classList.add('visible');
+}
+
+// ─── ZONAS ───
+function addZona() {
+  const container = document.getElementById('zonas_container');
+  const row = document.createElement('div');
+  row.className = 'zona-row';
+  row.innerHTML = `
+    <div class="field" style="margin-bottom:0"><label>Desde (km)</label><input type="number" class="zona_desde" placeholder="0" min="0"></div>
+    <div class="field" style="margin-bottom:0"><label>Hasta (km)</label><input type="number" class="zona_hasta" placeholder="0" min="0"></div>
+    <div class="field" style="margin-bottom:0"><label>Costo (MXN)</label><input type="number" class="zona_costo" placeholder="0" min="0"></div>
+    <button class="btn-del" onclick="delZona(this)">×</button>
+  `;
+  container.appendChild(row);
+}
+function delZona(btn) {
+  btn.closest('.zona-row').remove();
+}
+
+// ─── COLLECT DATA ───
+function collectData() {
+  const getChecked = (groupSelector) =>
+    [...document.querySelectorAll(groupSelector + ' .check-item.checked input')]
+      .map(i => i.value).join(', ');
+
+  const getRadio = (name) => {
+    const r = document.querySelector(`input[name="${name}"]:checked`);
+    return r ? r.value : '';
+  };
+
+  // Zonas
+  let zonasText = '';
+  if (deliveryType === 'zonas') {
+    const rows = document.querySelectorAll('#zonas_container .zona-row');
+    zonasText = [...rows].map(r => {
+      const d = r.querySelector('.zona_desde').value;
+      const h = r.querySelector('.zona_hasta').value;
+      const c = r.querySelector('.zona_costo').value;
+      return `${d}-${h}km=$${c}`;
+    }).join(' | ');
+  }
+
+  return {
+    timestamp: new Date().toLocaleString('es-MX'),
+    nombre: document.getElementById('f_nombre').value,
+    telefono: document.getElementById('f_telefono').value,
+    correo: document.getElementById('f_correo').value,
+    direccion: document.getElementById('f_direccion').value,
+    ciudad: getRadio('ciudad'),
+    facebook: document.getElementById('f_fb').value,
+    instagram: document.getElementById('f_ig').value,
+    tiktok: document.getElementById('f_tk').value,
+    whatsapp_notif: document.getElementById('f_wa').value,
+    color_primario: document.getElementById('f_color1').value,
+    color_secundario: document.getElementById('f_color2').value,
+    color_acento: document.getElementById('f_color3').value,
+    color_fondo: document.getElementById('f_color4').value,
+    color_texto: document.getElementById('f_color5').value,
+    template: getRadio('template'),
+    tipo_negocio: getRadio('tipo'),
+    logo_url: document.getElementById('f_logo').value,
+    subdominio: document.getElementById('f_subdominio').value,
+    metodos_pago: getChecked('#cg_pagos'),
+    banco: document.getElementById('f_banco').value,
+    titular: document.getElementById('f_titular').value,
+    clabe: document.getElementById('f_clabe').value,
+    mp_link: document.getElementById('f_mp_link').value,
+    comision_tarjeta: document.getElementById('f_comision').value,
+    efectivo_maximo: document.getElementById('f_cash_max').value,
+    pedido_minimo: document.getElementById('f_pedido_min').value,
+    tiempo_preparacion: document.getElementById('f_tiempo').value,
+    envio_gratis_desde: document.getElementById('f_envio_gratis').value,
+    distancia_maxima_km: document.getElementById('f_dist_max').value,
+    repartidor_propio: getRadio('repartidor'),
+    tipo_tarifa_entrega: deliveryType,
+    tarifa_fija: deliveryType === 'fija' ? document.getElementById('f_tarifa_fija').value : '',
+    tarifas_zonas: zonasText,
+    km_base: document.getElementById('f_km_base').value,
+    km_extra_por_km: document.getElementById('f_km_extra').value,
+    dias_atencion: getChecked('#cg_dias'),
+    hora_apertura: document.getElementById('f_apertura').value,
+    hora_cierre: document.getElementById('f_cierre').value,
+    mensaje_cerrado: document.getElementById('f_msg_cerrado').value,
+    notas: document.getElementById('f_notas').value,
+  };
+}
+
+// ─── SUBMIT ───
+async function submitForm() {
+  const data = collectData();
+  if (!data.nombre || !data.telefono || !data.direccion) {
+    alert('Por favor completa los campos obligatorios: Nombre, Teléfono y Dirección.');
+    return;
+  }
+
+  const btn = document.getElementById('btnSubmit');
+  btn.disabled = true;
+  btn.textContent = 'Guardando...';
+
+  // ══════════════════════════════════════════════════
+  // REEMPLAZA ESTA URL CON TU GOOGLE APPS SCRIPT URL
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzCkFLlM-0GkybsfazAj8OzyFj6fiswrYmZVHqgHJ-QNdylsKivuoI4vvJZESZMuRy4mg/exec';
+  // ══════════════════════════════════════════════════
+
+  try {
+    if (SCRIPT_URL === 'TU_GOOGLE_APPS_SCRIPT_URL_AQUI') {
+      // MODO DEMO — muestra los datos en consola
+      console.log('DATOS A GUARDAR:', data);
+      await new Promise(r => setTimeout(r, 1200));
+    } else {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    }
+    // SUCCESS
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('successNombre').textContent = data.nombre;
+    document.getElementById('successScreen').classList.add('visible');
+  } catch(e) {
+    alert('Error al guardar. Verifica la conexión e intenta de nuevo.');
+    btn.disabled = false;
+    btn.textContent = '✓ Guardar Configuración';
+  }
+}
+
+function resetForm() {
+  location.reload();
+}
+</script>
+</body>
+</html>
